@@ -4,7 +4,7 @@ static const int bypass_surface_visibility = 0;
 static const unsigned int borderpx = 1; /* borderpx */
 
 /* cursor theme/size  */
-static const char *cursor_theme = "Future-dark-cursors";
+static const char *cursor_theme = "Future-black-cursors";
 static const int cursor_size = 24;
 
 /* window gaps */
@@ -47,9 +47,10 @@ static const int layout = 1;
 
 /* monitors */
 static const MonitorRule monrules[] = {
-    {"HDMI-A-1", 0.55f, 1, 1, &layouts[layout], WL_OUTPUT_TRANSFORM_NORMAL,
-     1920, 60},
-    {"eDP-1", 0.55f, 1, 1, &layouts[layout], WL_OUTPUT_TRANSFORM_NORMAL, 0, 0},
+    {"HDMI-A-1", 0.55f, 1, 1, &layouts[layout], WL_OUTPUT_TRANSFORM_NORMAL, 0,
+     0},
+    {"eDP-1", 0.55f, 1, 1, &layouts[layout], WL_OUTPUT_TRANSFORM_NORMAL, 0,
+     1440},
     {NULL, 0.55f, 1, 1, &layouts[layout], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1},
 };
 
@@ -142,32 +143,35 @@ static const Key keys[] = {
     /* kill window */
     {MODKEY, XKB_KEY_q, killclient, {0}},
 
-    /* launcher, wallpaper & power */
-    {MODKEY, XKB_KEY_a, spawn, SHCMD("rofi -show drun")},
-    {MODKEY, XKB_KEY_y, spawn, SHCMD("jm menu wallpaper")},
-    {MODKEY, XKB_KEY_Escape, spawn, SHCMD("jm menu power")},
-    {MODKEY, XKB_KEY_l, spawn, SHCMD("swaylock")},
+    /* launcher, wallpaper & session */
+    {MODKEY, XKB_KEY_a, spawn, SHCMD("noctalia msg panel-toggle launcher")},
+    {MODKEY, XKB_KEY_y, spawn, SHCMD("noctalia msg panel-toggle wallpaper")},
+    {MODKEY, XKB_KEY_Escape, spawn, SHCMD("noctalia msg panel-toggle session")},
     /* audio */
-    {0, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("jm vol up")},
-    {0, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("jm vol down")},
-    {0, XKB_KEY_XF86AudioMute, spawn, SHCMD("jm vol mute")},
+    {0, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("noctalia msg volume-up")},
+    {0, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("noctalia msg volume-down")},
+    {0, XKB_KEY_XF86AudioMute, spawn, SHCMD("noctalia msg volume-mute")},
+    {0, XKB_KEY_XF86AudioMicMute, spawn, SHCMD("noctalia msg mic toggle")},
+    // screen 
+    {0, XKB_KEY_XF86MonBrightnessUp , spawn, SHCMD("noctalia msg brightness-up")},
+    {0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("noctalia msg brightness-down")},
     /* media */
-    {0, XKB_KEY_XF86AudioPlay, spawn, SHCMD("playerctl play-pause")},
-    {0, XKB_KEY_XF86AudioNext, spawn, SHCMD("playerctl next")},
-    {0, XKB_KEY_XF86AudioPrev, spawn, SHCMD("playerctl previous")},
-    /* power menu */
-    {0, XKB_KEY_XF86Search, spawn, SHCMD("jm menu powerprofile")},
-
+    {0, XKB_KEY_XF86AudioPrev, spawn, SHCMD("noctalia msg media previous")},
+    {0, XKB_KEY_XF86AudioNext, spawn, SHCMD("noctalia msg media next")},
+    // alt for thinkpad
+    {0, XKB_KEY_XF86PickupPhone, spawn, SHCMD("noctalia msg media toggle")},
+    {0, XKB_KEY_XF86HangupPhone, spawn, SHCMD("noctalia msg media previous")},
+    {0, XKB_KEY_XF86Favorites, spawn, SHCMD("noctalia msg media next")},
     /* screenshots */
-    {0, XKB_KEY_Print, spawn, SHCMD("jm screen full HDMI-A-1")},
-    {WLR_MODIFIER_SHIFT, XKB_KEY_Print, spawn, SHCMD("jm screen select")},
+    {0, XKB_KEY_Print, spawn, SHCMD("noctalia msg screenshot-region")},
+    {WLR_MODIFIER_SHIFT, XKB_KEY_Print, spawn,
+     SHCMD("noctalia msg screenshot-fullscreen")},
 
     /* app binds */
-    {MODKEY, XKB_KEY_s, spawn, SHCMD("footclient tmux")},
-    {MODKEY, XKB_KEY_v, spawn, SHCMD("jm menu editor")},
-    {MODKEY, XKB_KEY_e, spawn, SHCMD("footclient yazi")},
+    {MODKEY, XKB_KEY_v, spawn, SHCMD("weebst -e vim")},
+    {MODKEY, XKB_KEY_e, spawn, SHCMD("weebst -e yazi")},
     {MODKEY, XKB_KEY_b, spawn, SHCMD("firefox")},
-    {MODKEY, XKB_KEY_t, spawn, SHCMD("footclient")},
+    {MODKEY, XKB_KEY_t, spawn, SHCMD("weebst")},
 
     {WLR_MODIFIER_CTRL | WLR_MODIFIER_ALT, XKB_KEY_Terminate_Server, quit, {0}},
 #define CHVT(n)                                                                \
