@@ -3590,7 +3590,7 @@ static void setenvs(void) {
 
   snprintf(bus_path, sizeof(bus_path), "unix:path=/run/user/%u/bus",
            (unsigned int)getuid());
-  setenv("XCURSOR_THEME", "Future-black-cursors", 1);
+  setenv("XCURSOR_THEME", "Bibata-Modern-Classic", 1);
   setenv("XCURSOR_SIZE", "24", 1);
   setenv("XDG_CURRENT_DESKTOP", "weebwl", 1);
   setenv("XDG_SESSION_TYPE", "wayland", 1);
@@ -3599,8 +3599,10 @@ static void setenvs(void) {
 }
 
 static char startup[] =
-    "noctalia >/dev/null &"
-    "wlr-randr --output HDMI-A-1 --mode 1920x1080@60.000000Hz >/dev/null & ";
+    "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null &"
+    "systemctl --user start swayidle mako >/dev/null &"
+    "yambar >/dev/null &"
+    "wbg ~/Pictures/Wallpapers/Wallpaper69.jpg >/dev/null &";
 
 int main(int argc, char *argv[]) {
   char *startup_cmd = NULL;

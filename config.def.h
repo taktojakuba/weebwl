@@ -143,35 +143,33 @@ static const Key keys[] = {
     /* kill window */
     {MODKEY, XKB_KEY_q, killclient, {0}},
 
-    /* launcher, wallpaper & session */
-    {MODKEY, XKB_KEY_a, spawn, SHCMD("noctalia msg panel-toggle launcher")},
-    {MODKEY, XKB_KEY_y, spawn, SHCMD("noctalia msg panel-toggle wallpaper")},
-    {MODKEY, XKB_KEY_Escape, spawn, SHCMD("noctalia msg panel-toggle session")},
+    /* launcher & session */
+    {MODKEY, XKB_KEY_a, spawn, SHCMD("rofi -show drun")},
+    {MODKEY, XKB_KEY_Escape, spawn,
+     SHCMD("printf 'lock\\nsuspend\\nreboot\\npoweroff\\n' | rofi -dmenu -p session | xargs -r -I{} sh -c 'case {} in lock) swaylock -f;; suspend) systemctl suspend;; reboot) systemctl reboot;; poweroff) systemctl poweroff;; esac'")},
     /* audio */
-    {0, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("noctalia msg volume-up")},
-    {0, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("noctalia msg volume-down")},
-    {0, XKB_KEY_XF86AudioMute, spawn, SHCMD("noctalia msg volume-mute")},
-    {0, XKB_KEY_XF86AudioMicMute, spawn, SHCMD("noctalia msg mic toggle")},
-    // screen 
-    {0, XKB_KEY_XF86MonBrightnessUp , spawn, SHCMD("noctalia msg brightness-up")},
-    {0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("noctalia msg brightness-down")},
+    {0, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+")},
+    {0, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")},
+    {0, XKB_KEY_XF86AudioMute, spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")},
+    {0, XKB_KEY_XF86AudioMicMute, spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")},
+    /* screen */
+    {0, XKB_KEY_XF86MonBrightnessUp, spawn, SHCMD("brightnessctl set 5%+")},
+    {0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("brightnessctl set 5%-")},
     /* media */
-    {0, XKB_KEY_XF86AudioPrev, spawn, SHCMD("noctalia msg media previous")},
-    {0, XKB_KEY_XF86AudioNext, spawn, SHCMD("noctalia msg media next")},
-    // alt for thinkpad
-    {0, XKB_KEY_XF86PickupPhone, spawn, SHCMD("noctalia msg media toggle")},
-    {0, XKB_KEY_XF86HangupPhone, spawn, SHCMD("noctalia msg media previous")},
-    {0, XKB_KEY_XF86Favorites, spawn, SHCMD("noctalia msg media next")},
+    {0, XKB_KEY_XF86AudioPrev, spawn, SHCMD("playerctl previous")},
+    {0, XKB_KEY_XF86AudioNext, spawn, SHCMD("playerctl next")},
+    {0, XKB_KEY_XF86PickupPhone, spawn, SHCMD("playerctl play-pause")},
+    {0, XKB_KEY_XF86HangupPhone, spawn, SHCMD("playerctl previous")},
+    {0, XKB_KEY_XF86Favorites, spawn, SHCMD("playerctl next")},
     /* screenshots */
-    {0, XKB_KEY_Print, spawn, SHCMD("noctalia msg screenshot-region")},
-    {WLR_MODIFIER_SHIFT, XKB_KEY_Print, spawn,
-     SHCMD("noctalia msg screenshot-fullscreen")},
+    {0, XKB_KEY_Print, spawn, SHCMD("grim -g \"$(slurp)\" - | wl-copy")},
+    {WLR_MODIFIER_SHIFT, XKB_KEY_Print, spawn, SHCMD("grim - | wl-copy")},
 
     /* app binds */
-    {MODKEY, XKB_KEY_v, spawn, SHCMD("weebst -e vim")},
-    {MODKEY, XKB_KEY_e, spawn, SHCMD("weebst -e yazi")},
+    {MODKEY, XKB_KEY_v, spawn, SHCMD("foot -e vim")},
+    {MODKEY, XKB_KEY_e, spawn, SHCMD("foot -e yazi")},
     {MODKEY, XKB_KEY_b, spawn, SHCMD("firefox")},
-    {MODKEY, XKB_KEY_t, spawn, SHCMD("weebst")},
+    {MODKEY, XKB_KEY_t, spawn, SHCMD("foot")},
 
     {WLR_MODIFIER_CTRL | WLR_MODIFIER_ALT, XKB_KEY_Terminate_Server, quit, {0}},
 #define CHVT(n)                                                                \
