@@ -145,6 +145,8 @@ static const Key keys[] = {
 
     /* launcher & session */
     {MODKEY, XKB_KEY_a, spawn, SHCMD("rofi -show drun")},
+    {MODKEY, XKB_KEY_y, spawn, SHCMD("jm menu wallpaper")},
+    {MODKEY, XKB_KEY_s, spawn, SHCMD("jm menu powerprofile")},
     {MODKEY, XKB_KEY_Escape, spawn,
      SHCMD("jm menu power")},
     /* audio */
