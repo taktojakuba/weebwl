@@ -146,15 +146,15 @@ static const Key keys[] = {
     /* launcher & session */
     {MODKEY, XKB_KEY_a, spawn, SHCMD("rofi -show drun")},
     {MODKEY, XKB_KEY_Escape, spawn,
-     SHCMD("printf 'lock\\nsuspend\\nreboot\\npoweroff\\n' | rofi -dmenu -p session | xargs -r -I{} sh -c 'case {} in lock) swaylock -f;; suspend) systemctl suspend;; reboot) systemctl reboot;; poweroff) systemctl poweroff;; esac'")},
+     SHCMD("jm menu power")},
     /* audio */
-    {0, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+")},
-    {0, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")},
-    {0, XKB_KEY_XF86AudioMute, spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")},
+    {0, XKB_KEY_XF86AudioRaiseVolume, spawn, SHCMD("jm vol up")},
+    {0, XKB_KEY_XF86AudioLowerVolume, spawn, SHCMD("jm vol down")},
+    {0, XKB_KEY_XF86AudioMute, spawn, SHCMD("jm vol mute")},
     {0, XKB_KEY_XF86AudioMicMute, spawn, SHCMD("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")},
     /* screen */
-    {0, XKB_KEY_XF86MonBrightnessUp, spawn, SHCMD("brightnessctl set 5%+")},
-    {0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("brightnessctl set 5%-")},
+    {0, XKB_KEY_XF86MonBrightnessUp, spawn, SHCMD("jm brightness up")},
+    {0, XKB_KEY_XF86MonBrightnessDown, spawn, SHCMD("jm brightness down")},
     /* media */
     {0, XKB_KEY_XF86AudioPrev, spawn, SHCMD("playerctl previous")},
     {0, XKB_KEY_XF86AudioNext, spawn, SHCMD("playerctl next")},
@@ -162,8 +162,8 @@ static const Key keys[] = {
     {0, XKB_KEY_XF86HangupPhone, spawn, SHCMD("playerctl previous")},
     {0, XKB_KEY_XF86Favorites, spawn, SHCMD("playerctl next")},
     /* screenshots */
-    {0, XKB_KEY_Print, spawn, SHCMD("grim -g \"$(slurp)\" - | wl-copy")},
-    {WLR_MODIFIER_SHIFT, XKB_KEY_Print, spawn, SHCMD("grim - | wl-copy")},
+    {0, XKB_KEY_Print, spawn, SHCMD("jm screen select")},
+    {WLR_MODIFIER_SHIFT, XKB_KEY_Print, spawn, SHCMD("jm screen full eDP-1")},
 
     /* app binds */
     {MODKEY, XKB_KEY_v, spawn, SHCMD("foot -e vim")},
